@@ -2,27 +2,47 @@
 
 Machine-learning pipeline for **24-hour-ahead prediction of M- and X-class solar flares** using a **CNN–Transformer** model trained on multi-wavelength imagery from NASA’s **[Solar Dynamics Observatory (SDO)](https://science.nasa.gov/mission/sdo/)**, delivered through the curated **[SDO Machine Learning (SDOML) v2](https://sdoml.github.io/)** dataset.
 
-## Visual overview (free NASA media)
+## At a glance (what you are looking at)
 
-Training data for this project are **scientific image sequences** like those below—not stock photos. The model learns from **SDOML v2** arrays on AWS; these visuals explain what that looks like.
+**Goal:** predict whether a **major solar flare (M/X-class)** will occur in the **next 24 hours** from recent **SDO extreme-ultraviolet movies**, using a **CNN–Transformer** trained on **NASA SDOML v2** and labeled with **GOES X-ray flare catalogs**.
 
-[![NASA SDO — three years of Sun at 171 Å (SDO/AIA)](https://img.youtube.com/vi/piuKlpJmjfg/hqdefault.jpg)](https://www.youtube.com/watch?v=piuKlpJmjfg)
+### Moving Sun — official NASA GIF (SDO/AIA)
 
-**Official NASA Goddard video:** [*SDO: Three Years of Sun in Three Minutes*](https://www.youtube.com/watch?v=piuKlpJmjfg) (NASA Goddard YouTube).  
-**NASA SVS catalog page:** [Three Years of SDO Images (SVS #11255)](https://svs.gsfc.nasa.gov/11255/) · [NASA Science mirror](https://science.nasa.gov/svs/three-years-of-sdo-images/)
+Coronal loops, rotation, and flares in EUV — the same *kind* of dynamics the model sees in SDOML time series (not this exact export).
 
-[![NASA SDO AIA 171 Å composite still (SVS #11255)](https://assets.science.nasa.gov/dynamicimage/assets/science/cds/svs/a010000/a011200/a011255/Timelapse_Sun_1080-16x9.jpg?w=1024&h=576&fit=clip)](https://svs.gsfc.nasa.gov/11255/)
+![NASA SVS #11255 — annotated SDO/AIA timelapse (public domain)](https://svs.gsfc.nasa.gov/static/images/2024/011/000000000000011255/svs-11255-annotated.gif)
 
-*Still: composite SDO/AIA 171 Å timelapse. Credit **NASA’s Goddard Space Flight Center / SDO / S. Wiessinger** (public domain).*
+| Link | Role |
+|------|------|
+| [SVS #11255 — Three Years of SDO Images](https://svs.gsfc.nasa.gov/11255/) | **Primary NASA catalog** (credits, downloads) |
+| [YouTube — NASA Goddard (full video)](https://www.youtube.com/watch?v=piuKlpJmjfg) | Longer narrated context |
+| [NASA Science mirror](https://science.nasa.gov/svs/three-years-of-sdo-images/) | Same release on science.nasa.gov |
 
-| Media | Authoritative source | License / use |
-|-------|----------------------|----------------|
-| Video | [YouTube: NASA Goddard](https://www.youtube.com/watch?v=piuKlpJmjfg) · [SVS #11255](https://svs.gsfc.nasa.gov/11255/) | NASA **public domain**; credit Goddard/SDO |
-| Still | [NASA SVS #11255](https://svs.gsfc.nasa.gov/11255/) | Same |
-| ML training frames | [SDOML v2 — AWS Open Data](https://registry.opendata.aws/sdoml-fdl/) | Unrestricted per registry; cite SDOML |
-| NASA media policy | [NASA Images and Media](https://www.nasa.gov/nasa-brand-center/images-and-media/) | Attribution guidance |
+Credit: **NASA’s Goddard Space Flight Center / SDO / S. Wiessinger**. [NASA media use policy](https://www.nasa.gov/nasa-brand-center/images-and-media/).
 
-**Repository note:** README media are **hotlinked** from NASA/YouTube. We do **not** commit large `.png`, `.gif`, or `.mp4` files here so git stays small. Add your own result figures under `figures/` locally (see `.gitignore`).
+### This project’s ML pipeline (diagram)
+
+<p align="center">
+  <img src="docs/assets/pipeline-overview.svg" alt="SDOML sequences to CNN, Transformer, and 24-hour M/X probability" width="90%"/>
+</p>
+
+```mermaid
+flowchart LR
+  A[SDOML v2<br/>AIA 171/193/211 Å] --> B[CNN<br/>per frame]
+  B --> C[Transformer<br/>time]
+  D[GOES XRS<br/>M/X labels] -.-> C
+  C --> E["P( M/X in next 24 h )"]
+```
+
+### How we score the research (metrics schematic)
+
+After `python -m solar_flare.train`, real **ROC / calibration** curves are written to `docs/RESULTS.json`. The layout below is the **evaluation standard** this repo follows:
+
+<p align="center">
+  <img src="docs/assets/metrics-schematic.svg" alt="ROC and TSS HSS Brier evaluation schematic" width="90%"/>
+</p>
+
+[![NASA SDO AIA 171 Å composite still (SVS #11255)](https://assets.science.nasa.gov/dynamicimage/assets/science/cds/svs/a010000/a011200/a011255/Timelapse_Sun_1080-16x9.jpg?w=960&h=540&fit=clip)](https://svs.gsfc.nasa.gov/11255/)
 
 ## What this project does
 
@@ -34,7 +54,23 @@ This repository implements a **binary probabilistic forecast**:
 - **Output:** the probability that **at least one M- or X-class flare** occurs in the **next 24 hours** after the end of that sequence.
 - **Model:** a **shared CNN** encodes each timestep into a spatial embedding; a **Transformer encoder** models temporal evolution across the sequence; an MLP head outputs a flare logit.
 
-Training and evaluation are orchestrated in [`ML_based_Solar_Flare_Prediction.ipynb`](ML_based_Solar_Flare_Prediction.ipynb) (Colab-friendly), with metrics suited to rare events (**TSS**, **HSS**, **ROC-AUC**, calibration curves).
+Training and evaluation: **`src/solar_flare/`** (recommended) or [`ML_based_Solar_Flare_Prediction.ipynb`](ML_based_Solar_Flare_Prediction.ipynb) (Colab).
+
+## Research framing (depth)
+
+| Topic | Definition in this repo |
+|-------|-------------------------|
+| **Scientific question** | Can multi-frame SDO EUV morphology **anticipate** day-ahead **M/X** flare occurrence better than simple baselines? |
+| **Positive class** | ≥1 GOES **M1.0+** (includes X) **peak** in **(t_end, t_end + 24 h]** |
+| **Input** | Length-`T` stack of **171 / 193 / 211 Å** patches from **SDOML v2** (`year[channel]` Zarr on AWS) |
+| **Inductive bias** | CNN = *what the corona looks like* each timestep; Transformer = *how it evolves* across the sequence |
+| **Splits** | **Chronological** train / val / test (see `configs/default.yaml`); no random mixing across years |
+| **Metrics** | **TSS**, **HSS**, **ROC-AUC**, **Brier**, reliability diagram; threshold from **validation** only |
+| **Honest scope** | Default config uses **`sdomlv2_small.zarr`** (dev); labels are **full-disk** GOES, not per–active-region yet |
+
+**Why it matters:** flares drive **space weather** (HF radio blackouts, radiation, CME geoeffectiveness). Probabilistic **24 h** forecasts support planning alongside NOAA **[SWPC](https://www.swpc.noaa.gov/)** products.
+
+Further provenance: [`docs/DATA.md`](docs/DATA.md) · Results template: [`docs/RESULTS.md`](docs/RESULTS.md)
 
 ## Where the data come from (NASA and related official sources)
 

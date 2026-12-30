@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 220" role="img" aria-label="CNN-Transformer solar flare forecast pipeline">
+  <defs>
+    <marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6 Z" fill="#334155"/>
+    </marker>
+  </defs>
+  <style>
+    .box { fill:#f8fafc; stroke:#334155; stroke-width:1.5; rx:8; }
+    .title { font:600 13px system-ui,sans-serif; fill:#0f172a; }
+    .sub { font:11px system-ui,sans-serif; fill:#475569; }
+    .edge { stroke:#334155; stroke-width:1.5; fill:none; marker-end:url(#arr); }
+  </style>
+  <rect class="box" x="20" y="60" width="150" height="90"/>
+  <text class="title" x="35" y="88">SDOML v2 input</text>
+  <text class="sub" x="35" y="108">T × 3 AIA channels</text>
+  <text class="sub" x="35" y="126">512×512 EUV frames</text>
+  <rect class="box" x="210" y="60" width="130" height="90"/>
+  <text class="title" x="225" y="92">Shared CNN</text>
+  <text class="sub" x="225" y="112">spatial features</text>
+  <rect class="box" x="380" y="60" width="150" height="90"/>
+  <text class="title" x="395" y="92">Transformer</text>
+  <text class="sub" x="395" y="112">temporal evolution</text>
+  <rect class="box" x="570" y="60" width="170" height="90"/>
+  <text class="title" x="585" y="88">Forecast head</text>
+  <text class="sub" x="585" y="108">P(M/X in 24 h)</text>
+  <text class="sub" x="585" y="126">after sequence end</text>
+  <path class="edge" d="M170 105 H210"/>
+  <path class="edge" d="M340 105 H380"/>
+  <path class="edge" d="M530 105 H570"/>
+  <rect class="box" x="210" y="175" width="320" height="38"/>
+  <text class="sub" x="225" y="198">Labels: GOES XRS peaks ≥ M1.0 in (t_end, t_end + 24 h]</text>
+  <path class="edge" d="M370 150 V175"/>
+</svg>

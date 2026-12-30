@@ -224,6 +224,7 @@ __marimo__/
 
 # Project: keep binaries and local caches out of git (README uses NASA hotlinks)
 figures/
+!docs/assets/
 *.pt
 *.pth
 *.ckpt
