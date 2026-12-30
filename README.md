@@ -6,18 +6,21 @@ Machine-learning pipeline for **24-hour-ahead prediction of M- and X-class solar
 
 Training data for this project are **scientific image sequences** like those below—not stock photos. The model learns from **SDOML v2** arrays on AWS; these visuals explain what that looks like.
 
-[![NASA SDO — solar flare in extreme ultraviolet (illustration for this project)](https://images-assets.nasa.gov/image/0202648/0202648~medium.jpg)](https://images.nasa.gov/details/0202648)
+[![NASA SDO — three years of Sun at 171 Å (SDO/AIA)](https://img.youtube.com/vi/piuKlpJmjfg/hqdefault.jpg)](https://www.youtube.com/watch?v=piuKlpJmjfg)
 
-*Figure: NASA/SDO — M-class flare (public domain). [NASA Image Library → 0202648](https://images.nasa.gov/details/0202648)*
+**Official NASA Goddard video:** [*SDO: Three Years of Sun in Three Minutes*](https://www.youtube.com/watch?v=piuKlpJmjfg) (NASA Goddard YouTube).  
+**NASA SVS catalog page:** [Three Years of SDO Images (SVS #11255)](https://svs.gsfc.nasa.gov/11255/) · [NASA Science mirror](https://science.nasa.gov/svs/three-years-of-sdo-images/)
 
-**Free NASA video (SDO time-lapse context):**  
-[![Watch NASA Goddard: SDO — Three Years in Three Minutes](https://img.youtube.com/vi/EHaZLFWF-a4/hqdefault.jpg)](https://www.youtube.com/watch?v=EHaZLFWF-a4)
+[![NASA SDO AIA 171 Å composite still (SVS #11255)](https://assets.science.nasa.gov/dynamicimage/assets/science/cds/svs/a010000/a011200/a011255/Timelapse_Sun_1080-16x9.jpg?w=1024&h=576&fit=clip)](https://svs.gsfc.nasa.gov/11255/)
 
-| Media | Source | License / use |
-|-------|--------|----------------|
-| Still image | [NASA Image and Video Library](https://images.nasa.gov/) | [NASA media guidelines](https://www.nasa.gov/nasa-brand-center/images-and-media/) — generally **free** with **NASA credit** |
-| Video | [NASA Goddard YouTube](https://www.youtube.com/user/GreenbeltNews) | Same; embedded via YouTube thumbnail link only |
-| ML training frames | [SDOML v2 on AWS](https://registry.opendata.aws/sdoml-fdl/) | Unrestricted per registry; cite SDOML |
+*Still: composite SDO/AIA 171 Å timelapse. Credit **NASA’s Goddard Space Flight Center / SDO / S. Wiessinger** (public domain).*
+
+| Media | Authoritative source | License / use |
+|-------|----------------------|----------------|
+| Video | [YouTube: NASA Goddard](https://www.youtube.com/watch?v=piuKlpJmjfg) · [SVS #11255](https://svs.gsfc.nasa.gov/11255/) | NASA **public domain**; credit Goddard/SDO |
+| Still | [NASA SVS #11255](https://svs.gsfc.nasa.gov/11255/) | Same |
+| ML training frames | [SDOML v2 — AWS Open Data](https://registry.opendata.aws/sdoml-fdl/) | Unrestricted per registry; cite SDOML |
+| NASA media policy | [NASA Images and Media](https://www.nasa.gov/nasa-brand-center/images-and-media/) | Attribution guidance |
 
 **Repository note:** README media are **hotlinked** from NASA/YouTube. We do **not** commit large `.png`, `.gif`, or `.mp4` files here so git stays small. Add your own result figures under `figures/` locally (see `.gitignore`).
 
