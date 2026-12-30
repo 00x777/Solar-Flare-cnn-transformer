@@ -1,0 +1,33 @@
+# SDOML + GOES M/X 24h forecast (default: small dev store, year 2010)
+
+s3_path: gov-nasa-hdrl-data1/contrib/fdl-sdoml/fdl-sdoml-v2/sdomlv2_small.zarr
+years: ["2010"]
+channels: ["171A", "193A", "211A"]
+sequence_length: 8
+cadence_minutes: 6
+horizon_hours: 24
+min_mx_class: "M1.0"
+
+split:
+  train_end: "2010-09-01"
+  val_end: "2010-11-01"
+  # test: remainder of year in selected years
+
+train:
+  epochs: 3
+  batch_size: 4
+  learning_rate: 0.001
+  max_train_batches: 50
+  max_val_batches: 20
+  num_workers: 0
+  seed: 42
+
+goes:
+  base_url: https://hesperia.gsfc.nasa.gov/goes/goes_event_listings/goes_xray_event_list_{year}.txt
+  cache_dir: cache
+
+model:
+  d_model: 256
+  nhead: 4
+  num_layers: 2
+  dropout: 0.1

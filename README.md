@@ -95,14 +95,26 @@ When publishing results, cite the **SDOML dataset registry** and the original SD
 2. **Transformer:** self-attention over the sequence of tokens (short-term evolution of coronal/magnetic morphology).  
 3. **Classifier:** temporal pooling + MLP → scalar logit; **BCE-with-logits** training for class imbalance.
 
-See `src/model.py` and `src/dataset.py` as generated/scaffolded in the notebook.
+See `src/solar_flare/model.py` and `src/solar_flare/dataset.py`.
 
 ## Quick start
 
-1. Open [`ML_based_Solar_Flare_Prediction.ipynb`](ML_based_Solar_Flare_Prediction.ipynb) in Colab or a local Jupyter environment with PyTorch and GPU optional.  
-2. Install dependencies (`sunpy`, `zarr`, `s3fs`, etc.) as in the first cells.  
-3. Point training at the SDOML Zarr path on S3 (or a local mirror).  
-4. Replace **placeholder flare labels** in the dataset loader with **real GOES-based M/X labels** before reporting scientific performance.
+### Python package (recommended)
+
+```bash
+pip install -r requirements.txt
+# Windows
+set PYTHONPATH=src
+python -m solar_flare.train --config configs/default.yaml --device cuda
+```
+
+- **`src/solar_flare/`** — SDOML v2 loader, **GOES M/X labels**, CNN–Transformer, metrics  
+- **`configs/default.yaml`** — small S3 store (`sdomlv2_small.zarr`, year 2010)  
+- **`docs/DATA.md`** — provenance and label definition  
+
+### Colab notebook
+
+[`ML_based_Solar_Flare_Prediction.ipynb`](ML_based_Solar_Flare_Prediction.ipynb) is the original Colab walkthrough; prefer cloning this repo and `PYTHONPATH=src` so you use the same code as GitHub.
 
 ## Suggested citation
 
