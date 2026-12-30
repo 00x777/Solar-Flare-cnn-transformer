@@ -2,6 +2,25 @@
 
 Machine-learning pipeline for **24-hour-ahead prediction of M- and X-class solar flares** using a **CNN–Transformer** model trained on multi-wavelength imagery from NASA’s **[Solar Dynamics Observatory (SDO)](https://science.nasa.gov/mission/sdo/)**, delivered through the curated **[SDO Machine Learning (SDOML) v2](https://sdoml.github.io/)** dataset.
 
+## Visual overview (free NASA media)
+
+Training data for this project are **scientific image sequences** like those below—not stock photos. The model learns from **SDOML v2** arrays on AWS; these visuals explain what that looks like.
+
+[![NASA SDO — solar flare in extreme ultraviolet (illustration for this project)](https://images-assets.nasa.gov/image/0202648/0202648~medium.jpg)](https://images.nasa.gov/details/0202648)
+
+*Figure: NASA/SDO — M-class flare (public domain). [NASA Image Library → 0202648](https://images.nasa.gov/details/0202648)*
+
+**Free NASA video (SDO time-lapse context):**  
+[![Watch NASA Goddard: SDO — Three Years in Three Minutes](https://img.youtube.com/vi/EHaZLFWF-a4/hqdefault.jpg)](https://www.youtube.com/watch?v=EHaZLFWF-a4)
+
+| Media | Source | License / use |
+|-------|--------|----------------|
+| Still image | [NASA Image and Video Library](https://images.nasa.gov/) | [NASA media guidelines](https://www.nasa.gov/nasa-brand-center/images-and-media/) — generally **free** with **NASA credit** |
+| Video | [NASA Goddard YouTube](https://www.youtube.com/user/GreenbeltNews) | Same; embedded via YouTube thumbnail link only |
+| ML training frames | [SDOML v2 on AWS](https://registry.opendata.aws/sdoml-fdl/) | Unrestricted per registry; cite SDOML |
+
+**Repository note:** README media are **hotlinked** from NASA/YouTube. We do **not** commit large `.png`, `.gif`, or `.mp4` files here so git stays small. Add your own result figures under `figures/` locally (see `.gitignore`).
+
 ## What this project does
 
 Solar flares are explosive releases of magnetic energy in sunspot **active regions**. The GOES X-ray flux defines flare size; **M** (≥ 10⁻⁶ W m⁻²) and **X** (≥ 10⁻⁵ W m⁻²) classes drive space weather impacts (radio blackouts, radiation storms, geomagnetic activity).

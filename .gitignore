@@ -221,3 +221,19 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Project: keep binaries and local caches out of git (README uses NASA hotlinks)
+figures/
+*.pt
+*.pth
+*.ckpt
+checkpoints/
+data/
+cache/
+*.parquet
+*.zarr
+*.mp4
+*.gif
+*.webp
+.env.local
+colab-secret*
